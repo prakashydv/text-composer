@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Composer</title>
+    <style>
+        /* --- Basic Reset and Page Styling --- */
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+
+        /* --- Header Section Styling --- */
+        .header-container {
+            display: flex; /* Use flexbox to align input and button horizontally */
+            margin-bottom: 30px;
+            gap: 10px; /* Space between input and button */
+            align-items: center; /* Vertically center items */
+        }
+
+        #myTextBox {
+            flex-grow: 1; /* Allows the text box to take up available space */
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            min-width: 0; /* Prevents overflow issues in flex container */
+        }
+
+        .copy-btn {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .copy-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Column Section Styling --- */
+        .column-container {
+            display: flex; /* Use flexbox for the columns */
+            gap: 20px; /* Space between the columns */
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+        }
+
+        .column {
+            flex: 1; /* Each column takes an equal amount of space */
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .column h3 {
+            color: #333;
+            margin-top: 0;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+
+        .column p {
+            color: blue;
+            margin-top: 1px;
+            border-bottom: 2px solid #555;
+            padding-bottom: 2px;
+        }
+
+        /* Optional: Add responsiveness for smaller screens */
+        @media (max-width: 600px) {
+            .column-container {
+                flex-direction: column; /* Stacks columns vertically on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Text Composer</h1>
+
+    <div class="header-container">
+        <input type="text" id="myTextBox" value="Composed text comes here..." placeholder="Composed text comes here...">
+        <button class="copy-btn" onclick="copyToClipboard()">Copy to Clipboard</button>
+    </div>
+
+    <hr>
+
+    <button class="copy-btn" onclick="addCategory()">Add Category</button>
+
+    <div class="column-container">
+        <div id="col-1" class="column">
+            <h3 id="col-1-title">executable</h3>
+            <p>git</p>
+        </div>
+        <div id="col-2" class="column">
+            <h3 id="col-1-title">args...</h3>
+            <p onclick="addToComposer">pull</p>
+            <p>pull --rebase</p>
+            <p>commit</p>
+            <p>commit --amend</p>
+            <p>push</p>
+            <p>push -f origin</p>
+        </div>
+        <div id="col-3" class="column">
+            <h3 id="col-1-title">more args...</h3>
+            <p>main</p>
+            <p>master</p>
+            <p>develop</p>
+        </div>
+    </div>
+
+    <script>
+        // on page load, load the profile and compose layout
+        
+        function copyToClipboard() {
+            // 1. Get the text field
+            var copyText = document.getElementById("myTextBox");
+
+            // 2. Select the text field's content
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // For mobile devices
+
+            // 3. Copy the text inside the text field
+            try {
+                document.execCommand("copy");
+                // alert("Copied the text: " + copyText.value);
+            } catch (err) {
+                console.error('Failed to copy text', err);
+                alert("Could not copy text. Please copy manually.");
+            }
+        }
+
+        function addCategory() {
+        }
+
+        function addText() {
+        }
+
+        function addToComposer(event) {
+            console.log(event)
+            el = document.getElementById("myTextBox");
+            el.value += " wow";
+        }
+    </script>
+
+</body>
+</html>
